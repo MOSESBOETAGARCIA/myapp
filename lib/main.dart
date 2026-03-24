@@ -1,122 +1,224 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const MyApp());
+/// Data model for a barber service or product item.
+class BarberService {
+  final String titulo;
+  final String subtitulo;
+  final String url;
+  final int estrellas;
+
+  const BarberService({
+    required this.titulo,
+    required this.subtitulo,
+    required this.url,
+    required this.estrellas,
+  });
 }
 
+/// The main application widget, providing the MaterialApp and Scaffold structure.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Servicios de Barbería',
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        primarySwatch: Colors.brown,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF8B6914), // Barbershop gold color for AppBar
+        ),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Servicios de Barbería'),
+        ),
+        body: const GridNegocio(),
+      ),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+class GridNegocio extends StatelessWidget {
+  const GridNegocio({super.key});
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
+  /// The list of barber services and products.
+  /// Initialized as a static final member to ensure it's created once
+  /// and not within the build method, adhering to data initialization requirements.
+  static final List<BarberService> items = <BarberService>[
+    BarberService(
+      titulo: "Corte Clásico",
+      subtitulo: "\$80 MXN",
+      url: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400",
+      estrellas: 5,
+    ),
+    BarberService(
+      titulo: "Corte + Barba",
+      subtitulo: "\$150 MXN",
+      url: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400",
+      estrellas: 5,
+    ),
+    BarberService(
+      titulo: "Afeitado Navaja",
+      subtitulo: "\$120 MXN",
+      url: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400",
+      estrellas: 5,
+    ),
+    BarberService(
+      titulo: "Degradado",
+      subtitulo: "\$100 MXN",
+      url: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=400",
+      estrellas: 4,
+    ),
+    BarberService(
+      titulo: "Tinte de Cabello",
+      subtitulo: "\$200 MXN",
+      url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400",
+      estrellas: 5,
+    ),
+    BarberService(
+      titulo: "Corte Infantil",
+      subtitulo: "\$60 MXN",
+      url: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400",
+      estrellas: 5,
+    ),
+    BarberService(
+      titulo: "Arreglo de Barba",
+      subtitulo: "\$80 MXN",
+      url: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400",
+      estrellas: 4,
+    ),
+    BarberService(
+      titulo: "Tratamiento Capilar",
+      subtitulo: "\$180 MXN",
+      url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400",
+      estrellas: 5,
+    ),
+    BarberService(
+      titulo: "Pomada Fijadora",
+      subtitulo: "\$120 MXN",
+      url: "https://images.unsplash.com/photo-1585751119414-ef2636f8aede?w=400",
+      estrellas: 4,
+    ),
+    BarberService(
+      titulo: "Aceite para Barba",
+      subtitulo: "\$150 MXN",
+      url: "https://images.unsplash.com/photo-1626808642875-0aa545482dfb?w=400",
+      estrellas: 5,
+    ),
+    BarberService(
+      titulo: "Shampoo Premium",
+      subtitulo: "\$200 MXN",
+      url: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400",
+      estrellas: 4,
+    ),
+    BarberService(
+      titulo: "Cera Mate",
+      subtitulo: "\$130 MXN",
+      url: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=400",
+      estrellas: 5,
+    ),
+    BarberService(
+      titulo: "Paquete Novio",
+      subtitulo: "\$350 MXN",
+      url: "https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=400",
+      estrellas: 5,
+    ),
+    BarberService(
+      titulo: "Membresía Mensual",
+      subtitulo: "\$500 MXN",
+      url: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400",
+      estrellas: 5,
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
+    return GridView.builder(
+      padding: const EdgeInsets.all(10),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        childAspectRatio: 0.75,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
       ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
+      itemCount: items.length,
+      itemBuilder: (BuildContext context, int i) {
+        final BarberService item = items[i];
+
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(15),
+            boxShadow: const <BoxShadow>[
+              BoxShadow(color: Colors.black12, blurRadius: 4),
+            ],
+          ),
+          child: Column(
+            children: <Widget>[
+              // IMAGEN
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(15),
+                  ),
+                  child: Image.network(
+                    item.url,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    errorBuilder: (BuildContext context, Object error, StackTrace? stackTrace) => Container(
+                      color: Colors.grey[200],
+                      child: const Center(
+                        child: Icon(Icons.broken_image, size: 40, color: Colors.grey),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              // INFO INFERIOR
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    // Fila 1: Título
+                    Text(
+                      item.titulo,
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    // Fila 2: Precio
+                    Text(
+                      item.subtitulo,
+                      style: const TextStyle(
+                        color: Color(0xFF8B6914), // Dorado barbería
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    // Fila 3: Estrellas dinámicas
+                    Row(
+                      children: List<Widget>.generate(5, (int starIndex) {
+                        return Icon(
+                          Icons.star,
+                          color: starIndex < item.estrellas ? Colors.amber : Colors.grey[300],
+                          size: 14,
+                        );
+                      }),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
+}
+
+void main() {
+  runApp(const MyApp());
 }
